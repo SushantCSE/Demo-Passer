@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="auth-box">
+      <div style="text-align: center; margin-bottom: 20px">
+        <span style="font-size: 48px">🏥</span>
+      </div>
+      <h2>Create Account</h2>
+      <p style="color: #999; margin-bottom: 20px">
+        Join our healthcare platform
+      </p>
+
+      <label
+        style="
+          display: block;
+          margin-top: 15px;
+          margin-bottom: 8px;
+          color: #667eea;
+          font-weight: 600;
+          font-size: 12px;
+          text-transform: uppercase;
+        "
+        >Full Name</label
+      >
+      <input type="text" id="name" placeholder="Enter your full name" />
+
+      <label
+        style="
+          display: block;
+          margin-top: 15px;
+          margin-bottom: 8px;
+          color: #667eea;
+          font-weight: 600;
+          font-size: 12px;
+          text-transform: uppercase;
+        "
+        >Email Address</label
+      >
+      <input type="email" id="email" placeholder="you@example.com" />
+
+      <label
+        style="
+          display: block;
+          margin-top: 15px;
+          margin-bottom: 8px;
+          color: #667eea;
+          font-weight: 600;
+          font-size: 12px;
+          text-transform: uppercase;
+        "
+        >Password</label
+      >
+      <input
+        type="password"
+        id="password"
+        placeholder="Create a strong password"
+      />
+
+      <label
+        style="
+          display: block;
+          margin-top: 15px;
+          margin-bottom: 8px;
+          color: #667eea;
+          font-weight: 600;
+          font-size: 12px;
+          text-transform: uppercase;
+        "
+        >Account Type</label
+      >
+      <select
+        id="role"
+        onchange="toggleDoctorId()"
+        style="
+          padding: 12px 15px;
+          margin: 0;
+          border-radius: 8px;
+          border: 2px solid #e0e0e0;
+          width: 100%;
+          font-size: 14px;
+        "
+      >
+        <option value="">-- Select Your Role --</option>
+        <option value="patient">👤 Patient</option>
+        <option value="doctor">👨‍⚕️ Doctor</option>
+      </select>
+
+      <input
+        type="text"
+        id="doctorId"
+        placeholder="Doctor License ID"
+        style="
+          display: none;
+          padding: 12px 15px;
+          margin: 12px 0;
+          border-radius: 8px;
+          border: 2px solid #e0e0e0;
+          width: 100%;
+          font-size: 14px;
+        "
+      />
+
+      <button onclick="register()" style="margin-top: 15px">
+        ✍️ Create Account
+      </button>
+
+      <div
+        style="
+          margin-top: 20px;
+          padding-top: 20px;
+          border-top: 1px solid #e0e0e0;
+        "
+      >
+        <p style="color: #666; margin: 0">
+          Already have an account? <a href="index.html">Sign in here</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html>
+  <head>
+    <title>My Patients</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="header">
+      <span class="menu-btn" onclick="toggleMenu()">☰</span>
+      👥 My Patients
+    </div>
+
+    <div class="sidebar" id="menu">
+      <a href="doctor-dashboard.html">📊 Dashboard</a>
+      <a href="doctor-patients.html">👥 My Patients</a>
+      <a href="doctor-appointments.html">📅 Appointments</a>
+      <a href="doctor-profile.html">⚙️ Profile</a>
+      <a href="index.html">🚪 Logout</a>
+    </div>
+
+    <div class="content">
+      <div class="card">
+        <h2>Your Patient List</h2>
+        <p>Total Patients: <strong>24</strong></p>
+      </div>
+
+      <div id="patientsList"></div>
+    </div>
+
+    <script>
+      function loadPatients() {
+        // Static patient data
+        const staticPatients = [
+          {
+            id: 1,
+            name: "Anand Bagmar",
+            email: "john@email.com",
+            phone: "(555) 123-4567",
+            lastVisit: "2026-02-05",
+            condition: "Hypertension",
+            status: "active",
+          },
+          {
+            id: 2,
+            name: "Nagendra Kumar",
+            email: "sarah@email.com",
+            phone: "(555) 234-5678",
+            lastVisit: "2026-02-03",
+            condition: "Diabetes Type 2",
+            status: "active",
+          },
+          {
+            id: 3,
+            name: "Veerendra Atnoor",
+            email: "michael@email.com",
+            phone: "(555) 345-6789",
+            lastVisit: "2026-01-28",
+            condition: "Asthma",
+            status: "active",
+          },
+          {
+            id: 4,
+            name: "Bhaskar Rao",
+            email: "emily@email.com",
+            phone: "(555) 456-7890",
+            lastVisit: "2026-02-01",
+            condition: "General Checkup",
+            status: "active",
+          },
+          {
+            id: 5,
+            name: "Manjunath Patil",
+            email: "robert@email.com",
+            phone: "(555) 567-8901",
+            lastVisit: "2026-01-20",
+            condition: "Cholesterol Management",
+            status: "follow-up",
+          },
+        ];
+
+        document.getElementById("patientsList").innerHTML = staticPatients
+          .map(
+            (patient) => `
+      <div class="patient-card">
+        <div style="display: flex; justify-content: space-between; align-items: start;">
+          <div>
+            <div class="patient-name">👤 ${patient.name}</div>
+            <div class="patient-email">${patient.email}</div>
+            <div class="patient-details">
+              <div><strong>📞 Phone:</strong> ${patient.phone}</div>
+              <div><strong>⏭️ Primary Condition:</strong> ${patient.condition}</div>
+              <div><strong>📅 Last Visit:</strong> <span style="color: #667eea;">${patient.lastVisit}</span></div>
+            </div>
+          </div>
+          <span class="badge ${patient.status === "active" ? "badge-approved" : "badge-pending"}" style="margin-left: 10px;">
+            ${patient.status.toUpperCase()}
+          </span>
+        </div>
+        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0;">
+          <button onclick="alert('View medical records for ${patient.name}')">📋 View Records</button>
+          <button onclick="alert('Schedule appointment with ${patient.name}')">📅 Schedule</button>
+          <button onclick="alert('View notes for ${patient.name}')">📝 View Notes</button>
+        </div>
+      </div>
+    `,
+          )
+          .join("");
+      }
+
+      loadPatients();
+    </script>
+  </body>
+</html>

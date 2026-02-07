@@ -1,0 +1,296 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="header">
+      <span class="menu-btn" onclick="toggleMenu()">☰</span>
+      📅 Book Appointment
+    </div>
+
+    <div class="sidebar" id="menu">
+      <a href="patient-dashboard.html">📊 Dashboard</a>
+      <a href="book-appointment.html">📅 Book Appointment</a>
+      <a href="my-appointments.html">📋 My Appointments</a>
+      <a href="profile.html">⚙️ Profile</a>
+      <a href="index.html">🚪 Logout</a>
+    </div>
+
+    <div class="content">
+      <div class="card">
+        <h2>Book Your Appointment</h2>
+        <p>Select a specialist doctor and schedule your visit</p>
+      </div>
+
+      <div class="card">
+        <h3>📋 Appointment Details</h3>
+        <label
+          style="
+            display: block;
+            margin: 15px 0 5px;
+            color: #667eea;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+          "
+          >Select Doctor</label
+        >
+        <select
+          id="doctor"
+          style="
+            padding: 12px 15px;
+            margin: 0 0 15px 0;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            width: 100%;
+            font-size: 14px;
+          "
+        >
+          <option value="">-- Choose a Doctor --</option>
+          <option value="Dr. Bhaskar Rao">Dr. Bhaskar Rao - Cardiologist</option>
+            Dr. James Mitchell - Cardiologist
+          </option>
+          <option value="Dr. Manjunath Patil">Dr. Sarah Jones - Neurologist</option>
+          <option value="Dr. Veerendra Atnoor">
+            Dr. Michael Brown - Orthopedist
+          </option>
+          <option value="Dr. Anand Bagmar">
+            Dr. Lisa Anderson - Dermatologist
+          </option>
+          <option value="Dr. Nagendra Kumar">
+            Dr. David Lee - General Physician
+          </option>
+        </select>
+
+        <input id="doctorId" type="hidden" value="DOC001" />
+
+        <label
+          style="
+            display: block;
+            margin: 15px 0 5px;
+            color: #667eea;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+          "
+          >Preferred Date</label
+        >
+        <input
+          id="date"
+          type="date"
+          style="
+            padding: 12px 15px;
+            margin: 0 0 15px 0;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            width: 100%;
+            font-size: 14px;
+          "
+        />
+
+        <label
+          style="
+            display: block;
+            margin: 15px 0 5px;
+            color: #667eea;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+          "
+          >Preferred Time</label
+        >
+        <select
+          id="time"
+          style="
+            padding: 12px 15px;
+            margin: 0 0 15px 0;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            width: 100%;
+            font-size: 14px;
+          "
+        >
+          <option value="">-- Select Time --</option>
+          <option value="09:00 AM">09:00 AM</option>
+          <option value="10:00 AM">10:00 AM</option>
+          <option value="11:00 AM">11:00 AM</option>
+          <option value="02:00 PM">02:00 PM</option>
+          <option value="03:00 PM">03:00 PM</option>
+          <option value="04:00 PM">04:00 PM</option>
+        </select>
+
+        <label
+          style="
+            display: block;
+            margin: 15px 0 5px;
+            color: #667eea;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+          "
+          >Reason for Visit</label
+        >
+        <textarea
+          id="reason"
+          placeholder="Describe your symptoms or reason for visit..."
+          style="
+            padding: 12px 15px;
+            margin: 0 0 15px 0;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            width: 100%;
+            font-size: 14px;
+            min-height: 80px;
+          "
+        ></textarea>
+
+        <button
+          onclick="bookAppointment()"
+          style="
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+          "
+        >
+          📅 Confirm Appointment
+        </button>
+      </div>
+
+      <h3 style="color: white; margin-top: 20px; margin-left: 20px">
+        👨‍⚕️ Available Specialists
+      </h3>
+      <div id="doctorsList"></div>
+    </div>
+
+    <script src="patient.js"></script>
+    <script src="appointment.js"></script>
+    <script>
+      function displayAvailableDoctors() {
+        const doctors = [
+          {
+            name: "Dr. Bhaskar Rao",
+            specialization: "Cardiologist",
+            experience: "15 years",
+            rating: 4.9,
+            availability: "Mon-Fri, 9:00 AM - 5:00 PM",
+            patients: 850,
+          },
+          {
+            name: "Dr. Manjunath Patil",
+            specialization: "Neurologist",
+            experience: "12 years",
+            rating: 4.8,
+            availability: "Mon-Sat, 10:00 AM - 6:00 PM",
+            patients: 620,
+          },
+          {
+            name: "Dr. Veerendra Atnoor",
+            specialization: "Orthopedist",
+            experience: "10 years",
+            rating: 4.7,
+            availability: "Tue-Sat, 9:00 AM - 4:00 PM",
+            patients: 540,
+          },
+          {
+            name: "Dr. Anand Bagmar",
+            specialization: "Dermatologist",
+            experience: "8 years",
+            rating: 4.8,
+            availability: "Mon-Fri, 11:00 AM - 7:00 PM",
+            patients: 480,
+          },
+          {
+            name: "Dr. Nagendra Kumar",
+            specialization: "General Physician",
+            experience: "20 years",
+            rating: 4.9,
+            availability: "Mon-Sat, 8:00 AM - 8:00 PM",
+            patients: 1200,
+          },
+        ];
+
+        document.getElementById("doctorsList").innerHTML = doctors
+          .map(
+            (doctor) => `
+      <div class="doctor-card">
+        <div style="display: flex; justify-content: space-between; align-items: start;">
+          <div>
+            <div style="font-size: 18px; font-weight: 600; color: #2d3142; margin-bottom: 8px;">
+              👨‍⚕️ ${doctor.name}
+            </div>
+            <div class="doctor-specialization">${doctor.specialization}</div>
+            <div style="margin-top: 12px; color: #666; font-size: 14px; line-height: 1.8;">
+              <div><strong>📚 Experience:</strong> ${doctor.experience}</div>
+              <div><strong>⏰ Availability:</strong> ${doctor.availability}</div>
+              <div><strong>👥 Patients:</strong> ${doctor.patients}+</div>
+            </div>
+          </div>
+          <div style="text-align: center; padding: 15px; background: #f8f9fa; border-radius: 8px; min-width: 80px;">
+            <div style="color: #ffc107; font-size: 22px; margin-bottom: 5px;">⭐</div>
+            <div style="font-size: 18px; font-weight: 700; color: #2d3142;">${doctor.rating}</div>
+            <div style="color: #999; font-size: 12px;">Rating</div>
+          </div>
+        </div>
+        <div style="margin-top: 15px;">
+          <button onclick="selectDoctor('${doctor.name}')">📅 Book with ${doctor.name.split(" ")[1]}</button>
+        </div>
+      </div>
+    `,
+          )
+          .join("");
+      }
+
+      function selectDoctor(doctorName) {
+        document.getElementById("doctor").value = doctorName;
+        document.querySelector("html").scrollTo(0, 0);
+        document.getElementById("date").focus();
+      }
+
+      displayAvailableDoctors();
+
+      function bookAppointment() {
+        const user = JSON.parse(localStorage.getItem("loggedUser"));
+        const doctorName = document.getElementById("doctor").value;
+        const appointmentDate = document.getElementById("date").value;
+        const time = document.getElementById("time").value;
+        const reason = document.getElementById("reason").value;
+
+        if (!doctorName || !appointmentDate || !time) {
+          alert("❌ Please fill in all required fields");
+          return;
+        }
+
+        const appointment = {
+          patientName: user.name,
+          patientEmail: user.email,
+          doctorName: doctorName,
+          doctorId: "DOC001",
+          date: appointmentDate,
+          time: time,
+          reason: reason,
+          status: "Pending",
+        };
+
+        let appointments =
+          JSON.parse(localStorage.getItem("appointments")) || [];
+        appointments.push(appointment);
+        localStorage.setItem("appointments", JSON.stringify(appointments));
+
+        alert(
+          "✅ Appointment request submitted! Status: PENDING\nAwaiting doctor confirmation.",
+        );
+        document.getElementById("doctor").value = "";
+        document.getElementById("date").value = "";
+        document.getElementById("time").value = "";
+        document.getElementById("reason").value = "";
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Doctor Appointments</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="header">
+      <span class="menu-btn" onclick="toggleMenu()">☰</span>
+      📅 Appointments Management
+    </div>
+
+    <div class="sidebar" id="menu">
+      <a href="doctor-dashboard.html">📊 Dashboard</a>
+      <a href="doctor-patients.html">👥 My Patients</a>
+      <a href="doctor-appointments.html">📅 Appointments</a>
+      <a href="doctor-profile.html">⚙️ Profile</a>
+      <a href="index.html">🚪 Logout</a>
+    </div>
+
+    <div class="content">
+      <div class="card">
+        <h2>📋 Appointments Overview</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="label">Total Appointments</div>
+            <div class="number" id="totalCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Pending Requests</div>
+            <div class="number" id="pendingCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Approved</div>
+            <div class="number" id="approvedCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Rejected</div>
+            <div class="number" id="rejectedCount">0</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color: white; margin-top: 20px; margin-left: 20px">
+        ⏳ Pending Requests
+      </h3>
+      <div id="pendingAppointments"></div>
+
+      <h3 style="color: white; margin-top: 20px; margin-left: 20px">
+        ✅ Approved Appointments
+      </h3>
+      <div id="approvedAppointments"></div>
+
+      <h3 style="color: white; margin-top: 20px; margin-left: 20px">
+        ❌ Rejected Appointments
+      </h3>
+      <div id="rejectedAppointments"></div>
+    </div>
+
+    <script src="patient.js"></script>
+    <script src="appointment.js"></script>
+    <script>
+      function loadAllAppointmentsByStatus() {
+        const doctor = JSON.parse(localStorage.getItem("loggedUser"));
+        let appointments =
+          JSON.parse(localStorage.getItem("appointments")) || [];
+
+        // Add static/sample data if no appointments exist
+        if (appointments.length === 0) {
+          appointments = [
+            {
+              patientName: "Anand Bagmar",
+              patientEmail: "john@email.com",
+              doctorId: doctor.doctorId,
+              date: "2026-02-10",
+              status: "Pending",
+              time: "10:00 AM",
+              reason: "General checkup",
+            },
+            {
+              patientName: "Nagendra Kumar",
+              patientEmail: "sarah@email.com",
+              doctorId: doctor.doctorId,
+              date: "2026-02-11",
+              status: "Pending",
+              time: "02:30 PM",
+              reason: "Consultation",
+            },
+            {
+              patientName: "Veerendra Atnoor",
+              patientEmail: "michael@email.com",
+              doctorId: doctor.doctorId,
+              date: "2026-02-12",
+              status: "Approved",
+              time: "11:00 AM",
+              reason: "Follow-up",
+            },
+            {
+              patientName: "Bhaskar Rao",
+              patientEmail: "emily@email.com",
+              doctorId: doctor.doctorId,
+              date: "2026-02-13",
+              status: "Approved",
+              time: "03:00 PM",
+              reason: "Treatment",
+            },
+            {
+              patientName: "Manjunath Patil",
+              patientEmail: "robert@email.com",
+              doctorId: doctor.doctorId,
+              date: "2026-02-08",
+              status: "Rejected",
+              time: "09:00 AM",
+              reason: "Rescheduled by patient",
+            },
+          ];
+          localStorage.setItem("appointments", JSON.stringify(appointments));
+        }
+
+        const doctorAppointments = appointments.filter(
+          (a) => a.doctorId === doctor.doctorId,
+        );
+
+        const pending = doctorAppointments.filter(
+          (a) => a.status === "Pending",
+        );
+        const approved = doctorAppointments.filter(
+          (a) => a.status === "Approved",
+        );
+        const rejected = doctorAppointments.filter(
+          (a) => a.status === "Rejected",
+        );
+
+        // Update counters
+        document.getElementById("totalCount").textContent =
+          doctorAppointments.length;
+        document.getElementById("pendingCount").textContent = pending.length;
+        document.getElementById("approvedCount").textContent = approved.length;
+        document.getElementById("rejectedCount").textContent = rejected.length;
+
+        // Display pending
+        document.getElementById("pendingAppointments").innerHTML =
+          pending.length === 0
+            ? '<div class="card"><p style="text-align: center; color: #999;">No pending appointments</p></div>'
+            : pending
+                .map(
+                  (a, i) => `
+        <div class="card">
+          <div class="appointment-header">
+            <div>
+              <div class="appointment-name">👤 ${a.patientName}</div>
+              <div class="appointment-email" style="font-size: 13px; color: #999; margin-top: 4px;">${a.patientEmail}</div>
+            </div>
+            <span class="badge badge-pending">PENDING</span>
+          </div>
+          <div class="appointment-details">
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">📅 Date</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.date}</div>
+            </div>
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">⏰ Time</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.time || "N/A"}</div>
+            </div>
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">🏥 Reason</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.reason || "General"}</div>
+            </div>
+          </div>
+          <div style="margin-top: 15px;">
+            <button onclick="updateStatus(${appointments.indexOf(a)}, 'Approved')">✅ Approve</button>
+            <button onclick="updateStatus(${appointments.indexOf(a)}, 'Rejected')">❌ Reject</button>
+          </div>
+        </div>
+      `,
+                )
+                .join("");
+
+        // Display approved
+        document.getElementById("approvedAppointments").innerHTML =
+          approved.length === 0
+            ? '<div class="card"><p style="text-align: center; color: #999;">No approved appointments</p></div>'
+            : approved
+                .map(
+                  (a, i) => `
+        <div class="card" style="border-left-color: #28a745;">
+          <div class="appointment-header">
+            <div>
+              <div class="appointment-name">👤 ${a.patientName}</div>
+              <div class="appointment-email" style="font-size: 13px; color: #999; margin-top: 4px;">${a.patientEmail}</div>
+            </div>
+            <span class="badge badge-approved">APPROVED</span>
+          </div>
+          <div class="appointment-details">
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">📅 Date</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.date}</div>
+            </div>
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">⏰ Time</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.time || "N/A"}</div>
+            </div>
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">🏥 Reason</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.reason || "General"}</div>
+            </div>
+          </div>
+        </div>
+      `,
+                )
+                .join("");
+
+        // Display rejected
+        document.getElementById("rejectedAppointments").innerHTML =
+          rejected.length === 0
+            ? '<div class="card"><p style="text-align: center; color: #999;">No rejected appointments</p></div>'
+            : rejected
+                .map(
+                  (a, i) => `
+        <div class="card" style="border-left-color: #dc3545;">
+          <div class="appointment-header">
+            <div>
+              <div class="appointment-name">👤 ${a.patientName}</div>
+              <div class="appointment-email" style="font-size: 13px; color: #999; margin-top: 4px;">${a.patientEmail}</div>
+            </div>
+            <span class="badge badge-rejected">REJECTED</span>
+          </div>
+          <div class="appointment-details">
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">📅 Date</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.date}</div>
+            </div>
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">⏰ Time</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.time || "N/A"}</div>
+            </div>
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">🏥 Reason</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.reason || "General"}</div>
+            </div>
+          </div>
+        </div>
+      `,
+                )
+                .join("");
+      }
+
+      loadAllAppointmentsByStatus();
+    </script>
+  </body>
+</html>

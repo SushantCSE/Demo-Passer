@@ -1,0 +1,188 @@
+<!doctype html>
+<html>
+  <head>
+    <title>My Appointments</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="header">
+      <span class="menu-btn" onclick="toggleMenu()">☰</span>
+      📋 My Appointments
+    </div>
+
+    <div class="sidebar" id="menu">
+      <a href="patient-dashboard.html">📊 Dashboard</a>
+      <a href="book-appointment.html">📅 Book Appointment</a>
+      <a href="my-appointments.html">📋 My Appointments</a>
+      <a href="profile.html">⚙️ Profile</a>
+      <a href="index.html">🚪 Logout</a>
+    </div>
+
+    <div class="content">
+      <div class="card">
+        <h2>Your Appointments</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="label">Total Appointments</div>
+            <div class="number" id="totalAppointments">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Confirmed</div>
+            <div class="number" id="confirmedCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Pending</div>
+            <div class="number" id="pendingCount">0</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color: white; margin-top: 20px; margin-left: 20px">
+        ✅ Confirmed Appointments
+      </h3>
+      <div id="appointmentsList"></div>
+
+      <h3 style="color: white; margin-top: 20px; margin-left: 20px">
+        ⏳ Pending Appointments
+      </h3>
+      <div id="pendingAppointmentsList"></div>
+    </div>
+
+    <script src="patient.js"></script>
+    <script src="appointment.js"></script>
+    <script>
+      function loadPatientAppointmentsWithData() {
+        const user = JSON.parse(localStorage.getItem("loggedUser"));
+        let appointments =
+          JSON.parse(localStorage.getItem("appointments")) || [];
+
+        // Add static data if no appointments exist
+        if (appointments.length === 0) {
+          appointments = [
+            {
+              patientEmail: user.email,
+              patientName: user.name,
+              doctorName: "Dr. Anand Bagmar",
+              doctorId: "DOC001",
+              date: "2026-02-12",
+              time: "10:30 AM",
+              status: "Approved",
+              reason: "General Checkup",
+            },
+            {
+              patientEmail: user.email,
+              patientName: user.name,
+              doctorName: "Dr. Manjunath Patil",
+              doctorId: "DOC002",
+              date: "2026-02-15",
+              time: "02:00 PM",
+              status: "Pending",
+              reason: "Follow-up Consultation",
+            },
+            {
+              patientEmail: user.email,
+              patientName: user.name,
+              doctorName: "Dr. Veerendra Atnoor",
+              doctorId: "DOC003",
+              date: "2026-02-18",
+              time: "11:00 AM",
+              status: "Approved",
+              reason: "Routine Checkup",
+            },
+          ];
+          localStorage.setItem("appointments", JSON.stringify(appointments));
+        }
+
+        const list = appointments.filter((a) => a.patientEmail === user.email);
+
+        const confirmed = list.filter((a) => a.status === "Approved");
+        const pending = list.filter((a) => a.status === "Pending");
+
+        // Update counters
+        document.getElementById("totalAppointments").textContent = list.length;
+        document.getElementById("confirmedCount").textContent =
+          confirmed.length;
+        document.getElementById("pendingCount").textContent = pending.length;
+
+        // Display confirmed appointments
+        document.getElementById("appointmentsList").innerHTML =
+          confirmed.length === 0
+            ? '<div class="card"><p style="text-align: center; color: #999;">No confirmed appointments</p></div>'
+            : confirmed
+                .map(
+                  (a) => `
+        <div class="card" style="border-left-color: #28a745;">
+          <div class="appointment-header">
+            <div>
+              <div class="appointment-name">👨‍⚕️ ${a.doctorName}</div>
+              <div class="appointment-email" style="font-size: 13px; color: #999; margin-top: 4px;">Specialist</div>
+            </div>
+            <span class="badge badge-approved">CONFIRMED</span>
+          </div>
+          <div class="appointment-details">
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">📅 Date</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.date}</div>
+            </div>
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">⏰ Time</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.time}</div>
+            </div>
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">🏥 Type</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.reason}</div>
+            </div>
+          </div>
+          <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0;">
+            <button onclick="alert('Appointment details for ${a.doctorName}')">📋 View Details</button>
+            <button onclick="alert('Rescheduling appointment with ${a.doctorName}')">🔄 Reschedule</button>
+            <button onclick="alert('Visiting: ${a.doctorName}. Get directions to hospital')">🗺️ Get Directions</button>
+          </div>
+        </div>
+      `,
+                )
+                .join("");
+
+        // Display pending appointments
+        document.getElementById("pendingAppointmentsList").innerHTML =
+          pending.length === 0
+            ? '<div class="card"><p style="text-align: center; color: #999;">No pending appointments</p></div>'
+            : pending
+                .map(
+                  (a) => `
+        <div class="card" style="border-left-color: #ffc107;">
+          <div class="appointment-header">
+            <div>
+              <div class="appointment-name">👨‍⚕️ ${a.doctorName}</div>
+              <div class="appointment-email" style="font-size: 13px; color: #999; margin-top: 4px;">Awaiting confirmation</div>
+            </div>
+            <span class="badge badge-pending">PENDING</span>
+          </div>
+          <div class="appointment-details">
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">📅 Date</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.date}</div>
+            </div>
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">⏰ Time</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.time}</div>
+            </div>
+            <div class="appointment-detail-item">
+              <div class="appointment-detail-label">🏥 Type</div>
+              <div style="font-weight: 600; color: #2d3142;">${a.reason}</div>
+            </div>
+          </div>
+          <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0;">
+            <button onclick="alert('Appointment confirmed with ${a.doctorName}')">✅ Mark Confirmed</button>
+            <button onclick="alert('Cancelling appointment with ${a.doctorName}')">❌ Cancel</button>
+          </div>
+        </div>
+      `,
+                )
+                .join("");
+      }
+
+      loadPatientAppointmentsWithData();
+    </script>
+  </body>
+</html>

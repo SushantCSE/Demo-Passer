@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Patient Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="checkAuth('patient'); displayPatientAppointments();">
+
+<!-- ☰ MENU BUTTON -->
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<!-- SIDE MENU -->
+<div id="sideMenu" class="side-menu">
+  <a href="#" onclick="closeMenu()">✖ Close</a>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#book">Book Appointment</a>
+  <a href="#appointments">My Appointments</a>
+  <a href="#">Profile</a>
+  <a href="#" onclick="logout()">Logout</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="box" id="dashboard">
+  <h2>🧑 Patient Dashboard</h2>
+
+  <h3 id="book">Book Appointment</h3>
+  <input type="text" id="doctorId" placeholder="Doctor ID">
+  <input type="date" id="date">
+  <input type="time" id="time">
+  <button onclick="bookAppointment()">Book</button>
+
+  <h3 id="appointments">My Appointments</h3>
+  <ul id="appointmentList"></ul>
+</div>
+
+<script src="auth.js"></script>
+<script src="appointments.js"></script>
+
+<script>
+function toggleMenu() {
+  document.getElementById("sideMenu").style.width = "220px";
+}
+
+function closeMenu() {
+  document.getElementById("sideMenu").style.width = "0";
+}
+</script>
+
+</body>
+</html>
